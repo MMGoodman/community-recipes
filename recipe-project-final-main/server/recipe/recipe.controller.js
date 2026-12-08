@@ -25,8 +25,8 @@ async function create(data) {
 }
 
 async function readAll(isActive) {
-    const result = await query(
-        `SELECT ${RECIPE_FIELDS} FROM recipes WHERE is_active = $1 ORDER BY created_at`,
+    const result = await query( // מאושרים: מהנצפה ביותר. ממתינים לאישור: לפי סדר ההגשה
+        `SELECT ${RECIPE_FIELDS} FROM recipes WHERE is_active = $1 ORDER BY ${isActive ? 'views DESC, created_at' : 'created_at'}`,
         [isActive]
     );
     return result.rows;
