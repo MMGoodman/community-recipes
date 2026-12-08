@@ -100,6 +100,26 @@ function Recipe() {
         }
     }
 
+    // שיתוף: מעתיקים קישור קבוע לפי מזהה המתכון, גם אם הדף נפתח לפי שם המתכון
+    async function handleShare() {
+        const link = `${window.location.origin}/recipe/${recipe._id}`;
+        let copied = false;
+        try {
+            await navigator.clipboard.writeText(link);
+            copied = true;
+        } catch {
+            // דפדפן שחוסם את ממשק ההעתקה: מעתיקים דרך שדה טקסט זמני
+            const area = document.createElement('textarea');
+            area.value = link;
+            document.body.appendChild(area);
+            area.select();
+            copied = document.execCommand('copy');
+            area.remove();
+        }
+        setFavMsg(copied ? '🔗 הקישור הועתק' : '❌ לא הצלחנו להעתיק את הקישור');
+        setTimeout(() => setFavMsg(''), 2500);
+    }
+
     const handleTagClick = async (tag) => {
         console.log(tag, "tag from recipe");
         try {
@@ -134,6 +154,13 @@ function Recipe() {
                         onClick={handleLikes}
                     >
                         {isFavorite ? '❤️ הסר ממועדפים' : '🤍 הוסף למועדפים'}
+                    </button>
+                    <button
+                        className={style.shareButton}
+                        onClick={handleShare}
+                        disabled={!recipe}
+                    >
+                        🔗 העתקת קישור
                     </button>
                     {(curentUser?.admin || curentUser?.editor) && <button
                         className={style.adminButton}
