@@ -18,6 +18,13 @@
     border-bottom: 1px solid #eaeaea;
 }
 
+/* במסך צר כפתור "חזרה" הצף נמצא מעל הכפתורים, ולכן מורידים אותם מתחתיו */
+@media (max-width: 960px) {
+    .navigationBar {
+        padding-top: 2rem;
+    }
+}
+
 .backLink {
     display: inline-block;
     margin-bottom: 0.5rem 1rem;
@@ -223,6 +230,7 @@ h1 {
         flex-direction: column;
         gap: 0.5rem;
         align-items: flex-start;
+        padding-top: 3rem;
     }
     .actionButtons {
         width: 100%;
